@@ -14,7 +14,7 @@ LANGUAGES.RU = {
         'prestige-costName': "Осколков " + toTextStyle('Престижа','prestige'),
 
         'coral-name': "Коралл",
-        'coral-costName': toTextStyle('Коралла','coral'),
+        'coral-costName': toTextStyle('Кораллов','coral'),
 
         'ice-name': "Лед",
         'ice-costName': toTextStyle('Льдов','ice'),
@@ -23,7 +23,7 @@ LANGUAGES.RU = {
         'salt-costName': toTextStyle('Солей','salt'),
 
         'snow-name': "Сжатый Снег",
-        'snow-costName': toTextStyle('Сжатых Снега','snow'),
+        'snow-costName': toTextStyle('Сжатых Снегов','snow'),
 
         'kelp-name': "Ламинария",
         'kelp-costName': toTextStyle('Ламинария','kelp'),
@@ -346,14 +346,14 @@ LANGUAGES.RU = {
         'research-f3-name': "Масштабируемые Реакторы Ядра",
         'research-f3-desc': `Отдаляет первое масштабирование реакторов ядра на <b>+1</b> за уровень.`,
 
-        'research-f4-name': "Меньший Софткап Термературы Ядра",
+        'research-f4-name': "Усиление Термературы Ядра",
         'research-f4-desc': `Софткап для Термературы ${toTextStyle('Ядра','core')} теперь гораздо слабее.`,
 
         'research-f5-name': "Усиление Вибраниума",
         'research-f5-desc': `<b>Вибраниум</b> улучшает урон копания в уменьшенном порядке.`,
 
         'research-f6-name': "Универсальный Уровень Копания",
-        'research-f6-desc': `Первые 9 руда усиливаются благодаря уровню копания.`,
+        'research-f6-desc': `Первые 9 руд усиливаются благодаря уровню копания.`,
 
         'research-f7-name': "Лучший ELO Акулы",
         'research-f7-desc': `Основа для человекоподобных акул в формуле для ELO ${toTextStyle("Shark",'shark')} улучшенно с <b>x</b> до <b>2<sup>x</sup>-1</b>.`,
