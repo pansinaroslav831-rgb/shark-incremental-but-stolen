@@ -26,7 +26,7 @@ LANGUAGES.RU = {
         'snow-costName': toTextStyle('Сжатых Снегов','snow'),
 
         'kelp-name': "Ламинария",
-        'kelp-costName': toTextStyle('Ламинария','kelp'),
+        'kelp-costName': toTextStyle('Ламинарий','kelp'),
 
         'core-name': "Магматические Фрагменты",
         'core-costName': toTextStyle('Магматических','core') + ' Фрагментов',
@@ -55,7 +55,7 @@ LANGUAGES.RU = {
         'full-shark-level': toTextStyle('Акульий','shark') + ' Уровень',
         'full-shark-rank': toTextStyle('Акульий','shark') + ' Ранг',
 
-        'sharkoid-faith': toTextStyle('Акулаподобная Вера','humanoid'),
+        'sharkoid-faith': toTextStyle('Акулоподобная Вера','humanoid'),
 
         'curr-top-0-req': x => `Набрать <b>${format(x)}</b> ${toTextStyle('Рыб','fish')}`, 
         'curr-top-0-reset': x => `Престиж за <b>${x.format(0)}</b> Осколков ${toTextStyle('Престижа','prestige')}`,
@@ -74,7 +74,9 @@ LANGUAGES.RU = {
 
         'curr-top-5-req': x => `Набрать <b>${format(x)}</b> ${toTextStyle('Резевлюдений','reserv')}`, 
         'curr-top-5-reset': x => `Провести рассчет ради <b>${format(x,0)}</b> ${toTextStyle('Траекторий','traject')}`,
-        
+
+        'curr-top-6-req': x => `Reach <b>${format(x)}</b> ${toTextStyle('Fish','fish')}`, 
+        'curr-top-6-reset': (x,next) => `Адронизируйся ради <b>${format(x,0)}</b> ${toTextStyle('Фундаментальных частиц','hadron')} (Следующая станция на <b>${format(next)}</b> ${toTextStyle('Fish','fish')})`,
 
         'radioactive-name': toTextStyle('Радиация '+icon("radioactive"),'core'),
         // Tabs (Вкладки)
@@ -104,6 +106,14 @@ LANGUAGES.RU = {
         'tab-black-hole': toTextStyle('Черная Дыра','black-hole'),
         'tab-singularity-milestones': "Вехи "+toTextStyle('Сингулярности','black-hole'),
         'tab-solar-system': "Солнечная Система",
+        'tab-constellation': toTextStyle('Созвездия','star'),
+
+        'tab-hadron': toTextStyle('Адронизация','hadron'),
+        'tab-hadron-su': "Улучшения для чайников",
+        'tab-shark-tier': toTextStyle('Акулья','shark') + " Должность",
+        'tab-nucleobase': "Ядробазы",
+        'tab-gal-explore': "Исследование Галактик",
+        'tab-dna': "ДНК",
 
         // Elements (Элементы)
 
@@ -114,6 +124,11 @@ LANGUAGES.RU = {
         'shark-rank-div': `Твой ${toTextStyle('Акульий','shark')} Ранг равен <h3 id="shark-rank">0</h3>.`,
         'shark-rank-req-div': `Следующий ранг требует ELO ${toTextStyle('Акулы','shark')} равно <h4>${toTextStyle('0','humanoid','shark-rank-req')}</h4>.`,
         'shark-rank-note': `Примечание: Акульий ранг будет сброшен при Эволюционном сбросе`,
+
+        'shark-iq-div': `Ваша ${toTextStyle('Shark','shark')} репутация <h3>${toTextStyle('0','hadron','shark-iq')}</h3>.`,
+        'shark-tier-div': `Ваша ${toTextStyle('Shark','shark')} должность - <h3 id="shark-tier2">0</h3>.`,
+        'shark-tier-req-div': `Следующая должность будет при ${toTextStyle('Shark','shark')} IQ <h4>${toTextStyle('0','hadron','shark-tier-req')}</h4>.`,
+        'shark-tier-note': `Примечание: Акулья должность будет сброшена при Адронизационном сбросе.`,
 
         'option-title-1': "Основные Настройки",
         'option-title-2': "Запись Чисел",
@@ -165,6 +180,23 @@ LANGUAGES.RU = {
         'observ-div': `У тебя есть <h3>${toTextStyle('0','observ','observ-amount')}</h3> <span id="observ-gain"></span> наблюдений. (<h3>${toTextStyle('0','observ','observ-total')}</h3> всего)`,
         'reserv-div': `У тебя есть <h3>${toTextStyle('0','reserv','reserv-amount')}</h3> <span id="reserv-gain"></span> резерлюдеий.`,
         'traject-div': `У тебя есть <h3>${toTextStyle('0','traject','traject-amount')}</h3> <span id="traject-gain"></span> траекторий.`,
+        'experiment-div': `Ваш ${toTextStyle('Experiment','experiment')} Экспериментальный Уровень - <h3 id="experiment-tier">0</h3>.`,
+
+        'bh-tier-div': `Ваш уровень черной дыры - <h3>${toTextStyle('0','black-hole','bh-tier')}</h3>.`,
+        'bh-tier-button': `Достигни требования чтобы улучшить${toTextStyle('Black Hole','black-hole')} уровень ради жесткой награды!`,
+
+        'fundamental-amount-div': `У вас <h3>${toTextStyle('0','hadron','total-fundamental')}</h3> всего Фундаментальных частиц, которые увеличивают предел ${toTextStyle('Рыб','fish')} до <h3 id="fundamental-effect">???</h3>.`,
+        'starter-upg-note': `Примечание: цена <b>удвоится</b> когда купишь улучшение для чайников. Покупка первого улучшения <b>ЖЕЛАТЕЛЬНА</b> после первого сброса.`,
+
+         "dna-descirption": `Длина вашей ${toTextStyle('Shark','shark')} <b>ДНК (Дезоксирибонуклеиновой кислоты)</b> равна <h3 id="dna-length">???</h3> (<span id="dna-length-gain">???</span>) нанометрам.<br>
+        Увеличивает тетрацию ${toTextStyle('Рыб','fish')} на <h4 id="dna-boost1">???</h4> и усиляет первые четыре Ядробазы на <h4 id="dna-boost2">???</h4>.`,
+        "dna-button": `Принудительно и ${toTextStyle('Адронизационо','hadron')} сбросим ради увеличения ДНК.`,
+        'dna-note': `Братан, ДНК сбросит ВСЕ что ${toTextStyle('Адронизация','hadron')} сбрасывает и поверх этого, еще и ${toTextStyle('Фундаментальные частицы','hadron')} с Ядробазами.`,
+
+        'shark-worth': bool => bool ? `Поглотив ${toColoredText('ВСЕ вещи, включая домашку по матеше','red')} чтобы превратить ${toTextStyle('Акулу','shark')} в <h3>${toTextStyle('МАТЕМАТИЧКУ','omni')}</h3>...` : `Ваша ${toTextStyle('акула','shark')} безценна, братан...`,
+
+
+
 
         // Upgrades
 
@@ -381,14 +413,90 @@ LANGUAGES.RU = {
             'dm2': ["Лучший Остаток I",`Улучшает улучшение ${toTextStyle("Остатка",'black-hole')} "Привет Снова", оно влияет теперь на осколки ${toTextStyle("Престижа",'prestige')}`],
             'dm3': ["Лучший Остаток II",`Улучшает улучшение с "Мастер Акулы".`],
             'dm4': ["Лучший Остаток III",`Улучшает усиления уровня и ранга ${toTextStyle("Акулы",'shark')} к генерации ${toTextStyle("Остатка",'black-hole')}`],
-            'dm5': ["Безсофткапная Температура Ядра",`Убирает софткап Температуры ${toTextStyle('Ядра','core')}.`],
+            'dm5': ["Безограничительная Температура Ядра",`Убирает софткап Температуры ${toTextStyle('Ядра','core')}.`],
             'dm6': ["Лучшая Генерация Радиации",`Генератор ${toTextStyle('Радиации '+icon('radioactive'),'core')} увеличивается самостоятельно по экспоненте в уменьшенном порядке.`],
             'dm7': ["Темные остатки",`Вся ${toTextStyle("Темная Материя",'black-hole')} за все время усиливает генерацию ${toTextStyle("Остатка",'black-hole')}.`],
 
+            'e7': ["Сунданская внадина+",`СЕРЬЕЗНОЕ улучшение прогресса по глубинам <b>Индийского океана</b>.`],
+
             'm5': ["Рвнг Акулы 'в' Супер Копании",`Усиление Ранга ${toTextStyle("Акулы",'shark')} к Урону Копания теперь влияет на супер урон в уменьшенном порядке.`],
             'm6': ["Урановая Акула",`'Экспонента Акулы' теперь черзмерно сильная.`],
+            'm7': ["Двойное натяженое Осколков",`Первая наценка ${toTextStyle("Осколочных",'black-hole')} улучшений теперь задержана на <b>+100</b>.`],
+            'm8': ["Лютая радиация",`14й эффект редиационных бустов усилен.`],
+            'm9': [`Непереполняемая Радиация`,`Замедление ${toTextStyle('Радиационного '+icon('radioactive'),'core')} производства отменяется.`],
+            'm10': [`Самоядерный реактор, часть 2`,`Само-${toTextStyle('Core','core')} Реактор теперь покупает третий ряд ${toTextStyle('Ядерных','core')} реакторов.`],
+            'm11': [`Самоулучшение копания+`,`Само-${toTextStyle('Shark','shark')} улучшение Копания теперь покупает ОСТАЛЬНЫЕ улучшения ${toTextStyle('Акульего','shark')} копания.`],
             
             'o1': [`Автоматизация Обсерватории`,`Автоматизирует все улучшения Наблюдения без траты валюты. <i>Это улчшение не сбрасывается.</i>`],
+            'o2': [`Вселенский обменник+`,`Одно из улучшений ${toTextStyle('Резерваторий','reserv')} усиливает так же улучшения ${toTextStyle('Обсерваторные','observ')}, такие как "Косморыба", "Космос" и "Космопрестиж".`],
+            'o3': [`Вселенский меняла++`,`Сами знаете какое ${toTextStyle('Резерваторное','reserv')} улучшение усиливает так же другие ${toTextStyle('Резерваторные','reserv') улучшения, такие как “Родственник”, “Наблюдаемый”, “Косморыла 2”, and “Космопрестиж 2”.`],
+
+            'r1': [`Резерваторная автоматика`,`Автоматизирует покупку всех ${toTextStyle('Резерваторных','reserv')} улучшений, не тратя ни гроша. <i>This research doesn’t get reset.</i>`],
+            'r2': [`Резерваторное улучшение`,`Еще больше улучшает формулу получения ${toTextStyle('Резерваторий','reserv').`],
+            'r3': [`Резерваторная Генерация`,`Генерирует <b>100%</b> из ${toTextStyle('Резерваторий','reserv')} полученных при сбросе. <i>This research doesn’t get reset.</i>`],
+
+            't1': [`Trajectory Automation`,`Automates all ${toTextStyle('Trajectory','traject')} upgrades without spending currencies. <i>This research doesn’t get reset.</i>`],
+            't2': [`Trajectory Improvement`,`Improves ${toTextStyle('Trajectory','traject')} gain formula even better.`],
+            't3': [`Trajectory Generation`,`Generates <b>100%</b> of your ${toTextStyle('Trajectories','traject')} gained on reset. <i>This research doesn’t get reset.</i>`],
+
+            'h1': [`Репутационный меняла`,`${toTextStyle("Акулий",'shark')} Уровень умножаеь ${toTextStyle("Акулью",'shark')} ${toTextStyle("Репутацию",'hadron')} сверхлогарифмически.`],
+            'h2': [`Адронно-ковальные дипломатические отношения`, `Всегда сохраняем ковку при ${toTextStyle("Адронизации",'hadron')}.`],
+            'h3': [`Scaled Black Hole`, `Total ${toTextStyle("Fundamental Particles",'hadron')} delay the scaling of ${toTextStyle("Black Hole",'black-hole')} tier logarithmically.`],
+            'h4': [`Better Fish Cap`, `Improve the effect of total ${toTextStyle("Fundamental Particles",'hadron')}.`],
+            'h5': [`Black Hole Equivalent`, `Automatically tier ${toTextStyle("Black Hole",'black-hole')} up without triggering a reset.`],
+            'h6': [`Qubit IQ`, `${toTextStyle("Fish",'fish')} multiplies Shark ${toTextStyle("Shark",'shark')} ${toTextStyle("IQ",'hadron')}. Improve the research <b>h1</b>.`],
+            'h7': [`First Scaling Sacrifice`, `Remove the scaling of ${toTextStyle("Remnant",'black-hole')} upgrades. Unlock more ${toTextStyle("Remnant",'black-hole')} upgrades.`],
+            'h8': [`Even Better Fish Cap`, `Improve the effect of total ${toTextStyle("Fundamental Particles",'hadron')} even more.`],
+            'h9': [`Hadronic Generation`, `Passively generates <b>100%</b> of your ${toTextStyle("Fundamental Particles",'hadron')} gained on reset.`],
+            'h10': [`Inflation is Nonsense`, `Remove all scalings of radioactive boosts.`],
+            'h11': [`Rank-into-rank`, `Remove the first 3 scalings of ${toTextStyle("Shark",'shark')} rank.`],
+            'h12': [`Better Constellation`, `Improve ${toTextStyle("Black Hole",'black-hole')} tier’s boost to ${toTextStyle("Constellation",'star')} resources.`],
+            'h13': [`Fish Equality`, `${toTextStyle("Prestige",'prestige')} shards and ${toTextStyle('Magmatic','core')} fragments gain is now equal to ${toTextStyle("Fish",'fish')} gain.`],
+            'h14': [`Level & Rank, goodbye cruel world!`, `All scalings of ${toTextStyle("Shark",'shark')} Level & Rank are removed.`],
+            'h15': [`Better Nucleobase III`, `The sixth boost of adenine is improved.`],
+            'h16': [`Galactic Exploration Automation`, `Automatically gain score of the first 6 galactic oceans without exploring.`],
+            'h17': [`Holy DNA`, `Total ${toTextStyle("Fundamental Particles",'hadron')} increase the length of DNA at a reduced rate.`],
+            'h18': [`Totally fish DNA`, `${toTextStyle("Fish",'fish')} increases the length of DNA at a reduced rate.`],
+            'h19': [`EMPOWERED ADENINE`, `Improve the fourth boost of adenine significantly... <i>It’s almost coming to the end...</i>`],
+            'h20': [`EMPOWERED GUANINE`, `The fourth boost of guanine now affects the fifth shark tier bonus... <i>Please stop doing this...</i>`],
+            'h21': [`Пиздец с ДНК`, `ДНК будет само расширяться ${toColoredText(`ОСТОРОЖНО! Расширение ДНК разорвет акулу, делая путь в новую станцию!`,'red')} No?`],
+
+            'ge1': [`Galactic Ocean Affection`,`Every galactic ocean’s resource is increased by <b>25%</b> compounding per square-rooted ${toTextStyle("Shark",'shark')} tier.`],
+            'ge2': [`Better Nucleobase`,`The fifth boost of guanine is improved.`],
+            'ge3': [`Post-Tetration Prestige`,`After the nerf, ${toTextStyle('Prestige','prestige')} shards are raised by ${toTextStyle('Bioluminescent Matter','gal-explore-1')} while exploring in Abyssal ocean.`],
+            'ge4': [`Overpowered Remnant`,`All ${toTextStyle("Remnant",'black-hole')} upgrades are <b>+10% exponentially</b> stronger per level.`],
+            'ge5': [`Better Blue Algae`,`Improve the ${toTextStyle('Blue Algae','gal-explore-0')}’s effect.`],
+            'ge6': [`ELO Exponent^2`,`${toTextStyle('Humanoid','humanoid')} sharks boost the exponent of ${toTextStyle('Shark','shark')} ${toTextStyle('ELO','humanoid')} to the exponent.`],
+            'ge7': [`Better Score Boost`,`Improve the galactic ocean's score boost to its resource.`],
+            'ge8': [`Scaled Tier`,`Delay the scaling of ${toTextStyle('Shark','shark')} tier by <b>+5</b>.`],
+            'ge9': [`Better Galactic Upgrade`,`Increase the base of galactic ocean’s upgrade by <b>+1</b>.`],
+            'ge10': [`Better Gray Plankton`,`Improve the ${toTextStyle('Gray Plankton','gal-explore-2')}’s effect.`],
+            'ge11': [`Better Nucleobase II`,`The second boost of cytosine and guanine is improved.`],
+            'ge12': [`Useless Scalings`,`Remove the first 2 scalings of black hole tier.`],
+
+            'tr1': ['Scaled Omni-Shark Strength', `Delays the scaling of 'Omni-Shark Strength' by <b>+15</b> per level.`],
+            'tr2': ['Omni-Shark Agility Affection', `'Omni-Shark Agility' affects the base of 'Super Omni-Shark Strength' and 'Omni-Shark Transcendence' at a 10% rate.`],
+            'tr3': ['Better Transcendence', `Slightly improve the formula of ${toTextStyle("Transcendental",'transcend')} shards gain.`],
+            'tr4': ['Better Transcendental Condenser', `Condensed ${toTextStyle("Transcendental",'transcend')} shards are improved slightly.`],
+
+            'u1': ['Better Undead Upgrades', `The effect of 'Undead Antimatter' & 'Undead Transcendence' is squared.`],
+            'u2': ['Better Undead Yield', `The cost increment of 'Undead Yield' is reduced. <i>This research persists through ${toTextStyle('Shark Omnipotence','omni')}.</i>`],
+            'u3': ['Undead Affection', `Game speed now affects the catch of ${toTextStyle('Undead Essence','undead')}.`],
+            'u4': ['Better Undead Condenser', `Condensed ${toTextStyle('Undead Essence','undead')} is improved significantly only for ${toTextStyle('Undead Essence','undead')}.`],
+
+            're1': ['Research R-Keeper',`Keep ${toTextStyle('Research','prestige')} on ${toTextStyle('Reaction','atom')}.`],
+
+            'd1': ['Research R-Keeper+',`Keep ${toTextStyle('Research','prestige')} on ${toTextStyle('Runeification','rune')}.`],
+            'd2': ['Better Omni-Shark Exponent', `The formula for ‘Omni-Shark Exponent’ is improved.`],
+            'd3': ['Condenser Keeper I', `Start with <b>^0.75</b> of the exponent^2 of the best condensed ${toTextStyle("Transcendental",'transcend')} shards you ever condensed on ${toTextStyle('Runeification','rune')}.`],
+            'd4': ['Condenser Keeper II', `Start with the best condensed ${toTextStyle('Undead Essence','undead')} you ever condensed on ${toTextStyle('Runeification','rune')}.`],
+            'd5': ['Better Rune Fragments', `Improve ${toTextStyle('Rune','rune')} fragments gain.`],
+
+            'rc1': ['Bonus Runes', `Every <b>100%</b> of any ${toTextStyle('Rune','rune')} upgrade's effect gives one bonus ${toTextStyle('Rune','rune')} which is affected by it.`],
+            'rc2': ['Faster Rune Upgrades', `The first 3 ${toTextStyle('Rune','rune')} upgrades’ scaling starts <b>×2</b> later.`],
+            'rc3': ['Less Punishment', `The second ${toTextStyle('God','god')}’s punishment is weaker.`],
+            'rc4': ['Better Rune Upgrades', `The first 3 ${toTextStyle('Rune','rune')} upgrades are improved.`],
+            'rc5': ['Rune Continuum', `You will no longer be able to place any ${toTextStyle('Runes','rune')}, instead ${toTextStyle('Runes','rune')}' effect is calculated based on the fourth ${toTextStyle('Rune','rune')} upgrade. Automate ${toTextStyle('Rune','rune')} upgrades.`],
         },
 
         // Exploration (Исследования)
@@ -759,7 +867,7 @@ LANGUAGES.RU = {
             'mars':    ["Марс",`Марс - четвёртая от Солнца в Системе. Принадлежит к Земной группе, посему имеет твёрдую поверхность и размеры сравнимой с Землёй. Ландшафт имеет уникальное строение, включая кратеры, вукланы, долины, пустыни, и полярные ледяные шапки. Марс также имеет индивидуальную геологию, что напоминает эрозию воды и матерьялы, которые сформировались в следствиие длительного воздействия с водой. А вопросы о существования жизни на ней интересов ученых во все времена.`,`Теперь мы может "затерраформить" любую часть древа ${toTextStyle('Эволюции','humanoid')} ради новых сильных улучшений, но и цена такюе будет сильно кусаться. Вместе с этом открывается новая Автоматика и ${toTextStyle('Наблюдения','observ')} генерируются в 10 раз сильнее.`],
             'jupiter': ["Юпитер",`Юпитер - самая большая планета в Системе и пятая по одалённости от Солнца. Является газовым гигантом, чья масса в 2.47 раз больше, чем у всех остальных планет в Системе вместе взятых. О нем знали ещё с античности и упоминался в различных религиях, мифологиях и культурах. Современное имя пошло от ещё одно древнего бога Греции - на этот раз высшего бога молний. А его атмосфера известна характерным число атмосферных финоменов, по типу штормов, молний, сияний и Большим Красным Пятном - гигантским штормов, известным ещё с 17ого века.`,`Ученые нашли новые способы использования ${toTextStyle('Остатка','black-hole')} в виде новых улучшений. Также их глаз стал ещё лучше, генерация ${toTextStyle('Наблюдений','observ')} увеличен на один десяток (x10).`],
             'saturn':  ["Сатурн",`Является шестым от Солнца и вторым по размерам после Юпитера. Он имеет классификацию Газового Гиганта в связи с тем, что он состоит в основном из водорода и гелия. Имя планеты получено от Греческого бога сельского хозяйства. Также окружён кольцами, сделанными из ледяных частиц, тяжёлых элементов и пыли, и 146 известных спутников, самый большой из них является Титан. Имеет магнитное планетарное поле.`,`Обилие различных элементов, открыло новые ряд элементов в реакторе ${toTextStyle('Ядра','core')}. <i>Они остаются после сбросов Эволюции и далее, но на них не действует улучшение ${toTextStyle('Остатка','black-hole')} “Период полураспада”.</i>`],
-            'uranus':  ["Уран",`???`,`???`],
+            'uranus':  ["Уран",`Хех, твой анус`,`???`],
             'neptune': ["Нептун",`???`,`???`],
             'pluto':   ["Плутон",`???`,`???`],
         },
