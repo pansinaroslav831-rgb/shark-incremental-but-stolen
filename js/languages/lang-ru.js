@@ -49,6 +49,9 @@ LANGUAGES.RU = {
         'traject-name': "Траектория",
         'traject-costName': toTextStyle('Траектории','traject'),
 
+        'hadron-name': "Фундаментальные частицы",
+        'hadron-costName': toTextStyle('Фундаментальных частиц','hadron'),
+
         'full-shark-level': toTextStyle('Акульий','shark') + ' Уровень',
         'full-shark-rank': toTextStyle('Акульий','shark') + ' Ранг',
 
